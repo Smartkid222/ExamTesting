@@ -1,0 +1,914 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Read &amp; Test | CBT Practice JSS1 – SS3</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --card: #fff;
+        --ink: #12213f;
+        --mut: #5d6b86;
+        --line: #d9e0ee;
+        --pri: #1d3fa8;
+        --acc: #ffb703;
+        --ok: #127a43;
+        --bad: #c62828;
+        color-scheme: light dark;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1426;
+          --card: #16203a;
+          --ink: #eef2fb;
+          --mut: #9aa8c7;
+          --line: #2a3860;
+          --pri: #7da0ff;
+          --acc: #ffb703;
+          --ok: #4cc38a;
+          --bad: #ff7b7b;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Bricolage Grotesque", system-ui, sans-serif;
+        line-height: 1.55;
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      }
+      header {
+        background: var(--pri);
+        color: #fff;
+        padding: 14px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      @media (prefers-color-scheme: dark) {
+        header {
+          background: #1b2a55;
+          color: #fff;
+        }
+      }
+      header b {
+        font-size: 1.25rem;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      header span {
+        margin-left: auto;
+        font-size: 0.85rem;
+        opacity: 0.85;
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 20px 16px 60px;
+      }
+      h1,
+      h2,
+      h3 {
+        line-height: 1.2;
+        margin: 0.2em 0 0.5em;
+      }
+      h1 {
+        font-size: 1.9rem;
+        font-weight: 800;
+      }
+      h2 {
+        font-size: 1.4rem;
+      }
+      p.mut {
+        color: var(--mut);
+        margin-top: 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+      }
+      .tile,
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .tile {
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        font-weight: 600;
+      }
+      .tile:hover,
+      .tile:focus-visible {
+        border-color: var(--pri);
+        outline: 2px solid var(--pri);
+      }
+      .tile small {
+        display: block;
+        font-weight: 400;
+        color: var(--mut);
+      }
+      .big {
+        font-size: 1.5rem;
+        font-weight: 800;
+        text-align: center;
+        padding: 22px 8px;
+      }
+      button.b,
+      select,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button.b {
+        background: var(--pri);
+        color: #fff;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      @media (prefers-color-scheme: dark) {
+        button.b {
+          color: #0d1426;
+        }
+      }
+      button.b.alt {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      button.b.go {
+        background: var(--acc);
+        color: #1a1200;
+      }
+      button.b:disabled {
+        opacity: 0.4;
+      }
+      input,
+      select {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px;
+        width: 100%;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 12px 0;
+      }
+      .row > * {
+        flex: 1 1 140px;
+      }
+      .row > button {
+        flex: 0 0 auto;
+      }
+      .crumb {
+        color: var(--mut);
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+      .crumb a {
+        color: var(--pri);
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .topic {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .read {
+        white-space: pre-wrap;
+        font-size: 1.08rem;
+        max-width: 68ch;
+        line-height: 1.75;
+      }
+      .opt {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+        margin: 8px 0;
+        padding: 12px;
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        cursor: pointer;
+        font: inherit;
+        color: inherit;
+        text-align: left;
+      }
+      .opt i {
+        font-style: normal;
+        font-weight: 800;
+        min-width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--line);
+        display: grid;
+        place-items: center;
+        font-size: 0.85rem;
+      }
+      .opt.sel {
+        border-color: var(--pri);
+        background: color-mix(in srgb, var(--pri) 12%, var(--card));
+      }
+      .opt.sel i {
+        background: var(--pri);
+        color: #fff;
+      }
+      .opt.ok {
+        border-color: var(--ok);
+      }
+      .opt.no {
+        border-color: var(--bad);
+      }
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      #timer {
+        font-weight: 800;
+        font-size: 1.3rem;
+        background: var(--acc);
+        color: #1a1200;
+        padding: 4px 14px;
+        border-radius: 99px;
+      }
+      #timer.low {
+        background: var(--bad);
+        color: #fff;
+      }
+      .nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 14px 0;
+      }
+      .nav button {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .nav .done {
+        background: var(--pri);
+        color: #fff;
+      }
+      .nav .cur {
+        outline: 2.5px solid var(--acc);
+      }
+      .score {
+        font-size: 3.4rem;
+        font-weight: 800;
+        margin: 0;
+      }
+      .tag {
+        font-size: 0.78rem;
+        padding: 2px 9px;
+        border-radius: 99px;
+        background: var(--line);
+        margin-left: 6px;
+      }
+      .tag.g {
+        background: var(--ok);
+        color: #fff;
+      }
+      .exp {
+        background: color-mix(in srgb, var(--acc) 22%, var(--card));
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin-top: 6px;
+        font-size: 0.95rem;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        main > * {
+          animation: in 0.25s ease-out;
+        }
+        @keyframes in {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+        }
+      }
+
+      .qimg {
+        display: block;
+        max-width: 100%;
+        max-height: 340px;
+        margin: 10px 0;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+        object-fit: contain;
+        cursor: zoom-in;
+      }
+      #fab {
+        position: fixed;
+        right: 12px;
+        bottom: calc(14px + env(safe-area-inset-bottom));
+        display: flex;
+        gap: 8px;
+        z-index: 20;
+      }
+      .tool {
+        position: fixed;
+        right: 12px;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        width: min(330px, calc(100vw - 24px));
+        max-height: 70vh;
+        overflow: auto;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px;
+        z-index: 21;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+      }
+      .tool[hidden] {
+        display: none;
+      }
+      .tool h4 {
+        margin: 0 0 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .tool h4 button {
+        background: none;
+        border: 0;
+        color: var(--ink);
+        font-size: 1.2rem;
+        cursor: pointer;
+      }
+      #cexp {
+        min-height: 20px;
+        color: var(--mut);
+        font-size: 0.9rem;
+        text-align: right;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+      #cres {
+        font-size: 1.9rem;
+        font-weight: 800;
+        text-align: right;
+        overflow-x: auto;
+        white-space: nowrap;
+        margin-bottom: 8px;
+      }
+      .keys {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+      }
+      .keys button {
+        padding: 10px 0;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--bg);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .keys button.op {
+        background: color-mix(in srgb, var(--pri) 18%, var(--card));
+      }
+      .keys button.eq {
+        background: var(--acc);
+        color: #1a1200;
+      }
+      .def {
+        margin: 6px 0 0;
+        padding-left: 18px;
+      }
+      .def li {
+        margin: 4px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b onclick="home()">Read &amp; Test</b><span id="who"></span>
+    </header>
+    <main id="app"></main>
+    <div id="fab"></div>
+    <div id="calc" class="tool" hidden>
+      <h4>
+        Calculator <small class="mut">degrees</small
+        ><button onclick="tool('calc')" aria-label="Close">×</button>
+      </h4>
+      <div id="cexp"></div>
+      <div id="cres">0</div>
+      <div class="keys" id="keys"></div>
+    </div>
+    <div id="dict" class="tool" hidden>
+      <h4>
+        Dictionary<button onclick="tool('dict')" aria-label="Close">×</button>
+      </h4>
+      <div style="display: flex; gap: 6px">
+        <input
+          id="dq"
+          placeholder="Type a word"
+          autocomplete="off"
+          onkeydown="if (event.key === 'Enter') lookup();"
+        /><button class="b" onclick="lookup()">Search</button>
+      </div>
+      <div id="dout" style="margin-top: 10px"></div>
+    </div>
+    <script>
+      const API =
+        "https://script.google.com/macros/s/AKfycbzoGhv27rbm9eFyqRjLSwoEGRiv9iBHL8PSw7MIbkLblLyFyIIILYDy4fPevrINqojvfQ/exec"; // the /exec URL from Apps Script
+      const CLASSES = ["JSS1", "JSS2", "JSS3", "SS1", "SS2", "SS3"];
+      const JSS = [
+        "Mathematics",
+        "English Language",
+        "Basic Science",
+        "Basic Technology",
+        "Social Studies",
+        "Civic Education",
+        "Business Studies",
+        "Computer Studies",
+        "Agricultural Science",
+        "Christian Religious Studies",
+        "Islamic Religious Studies",
+        "Home Economics",
+        "Physical & Health Education",
+        "Cultural & Creative Arts",
+        "Yoruba",
+        "Igbo",
+        "Hausa",
+        "French",
+      ];
+      const SSS = [
+        "Mathematics",
+        "English Language",
+        "Physics",
+        "Chemistry",
+        "Biology",
+        "Further Mathematics",
+        "Economics",
+        "Government",
+        "Literature in English",
+        "Geography",
+        "Commerce",
+        "Financial Accounting",
+        "Agricultural Science",
+        "Civic Education",
+        "Computer Studies",
+        "Christian Religious Studies",
+        "Islamic Religious Studies",
+        "History",
+        "Food & Nutrition",
+        "Technical Drawing",
+      ];
+      const $ = (s) => document.querySelector(s),
+        app = $("#app");
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      let S = {
+        name: localStorage.getItem("cbt_name") || "",
+        cls: "",
+        sub: "",
+        meta: {},
+        qs: [],
+        ans: {},
+        i: 0,
+        topic: "",
+        tick: null,
+      };
+      const readSet = () =>
+        new Set(JSON.parse(localStorage.getItem("cbt_read") || "[]"));
+
+      const get = (p) =>
+        fetch(API + "?" + new URLSearchParams(p)).then((r) => r.json());
+      const post = (b) =>
+        fetch(API, { method: "POST", body: JSON.stringify(b) }).then((r) =>
+          r.json(),
+        );
+      const load = () => (app.innerHTML = '<p class="mut">Loading…</p>');
+      const fail = (e) =>
+        (app.innerHTML = `<div class="card"><h3>Something went wrong</h3><p>${esc(e.message || e)}</p><p class="mut">Check your internet connection and that the API link in index.html is correct.</p><button class="b" onclick="home()">Back to start</button></div>`);
+      const crumb = (...a) => `<div class="crumb">${a.join(" › ")}</div>`;
+
+      async function home() {
+        clearInterval(S.tick);
+        S.sub = "";
+        updateFab();
+        $("#who").textContent = S.name;
+        app.innerHTML = `<h1>Pick your class</h1><p class="mut">Read a topic, then test yourself on it.</p>
+  <label>Your name<input id="nm" value="${esc(S.name)}" placeholder="e.g. Ada Obi" autocomplete="name"></label>
+  <div class="grid" style="margin-top:14px">${CLASSES.map((c) => `<button class="tile big" onclick="pickClass('${c}')">${c}</button>`).join("")}</div>`;
+        try {
+          S.meta = await get({ action: "meta" });
+        } catch (e) {}
+      }
+      function pickClass(c) {
+        S.name = ($("#nm").value || "").trim();
+        localStorage.setItem("cbt_name", S.name);
+        $("#who").textContent = S.name;
+        S.cls = c;
+        S.sub = "";
+        updateFab();
+        const subs = [
+          ...new Set([
+            ...(c.startsWith("JSS") ? JSS : SSS),
+            ...Object.keys(S.meta[c] || {}),
+          ]),
+        ];
+        app.innerHTML =
+          crumb('<a onclick="home()">Classes</a>', c) +
+          `<h1>${c} subjects</h1><div class="grid">` +
+          subs
+            .map((s) => {
+              const m = (S.meta[c] || {})[s] || { q: 0, t: 0 };
+              return `<button class="tile" onclick="pickSub(this.dataset.s)" data-s="${esc(s)}">${esc(s)}<small>${m.t} topics · ${m.q} questions</small></button>`;
+            })
+            .join("") +
+          "</div>";
+      }
+      async function pickSub(s) {
+        S.sub = s;
+        updateFab();
+        load();
+        try {
+          const t = await get({ action: "topics", class: S.cls, subject: s }),
+            done = readSet();
+          app.innerHTML =
+            crumb(
+              '<a onclick="home()">Classes</a>',
+              `<a onclick="pickClass('${S.cls}')">${S.cls}</a>`,
+              esc(s),
+            ) +
+            `<h1>${esc(s)}</h1>
+    <h2>Read a topic</h2>` +
+            (t.length
+              ? t
+                  .map(
+                    (
+                      x,
+                    ) => `<div class="card topic"><div><b>${esc(x.title)}</b>${done.has(x.id) ? '<span class="tag g">Read</span>' : ""}<small class="tag">${x.questions} questions</small></div>
+      ${x.id ? `<button class="b alt" onclick="readTopic('${x.id}')">Read</button>` : '<span class="tag">No notes yet</span>'}</div>`,
+                  )
+                  .join("")
+              : '<p class="mut">No topics uploaded for this subject yet.</p>') +
+            `
+    <h2 style="margin-top:28px">Take a test</h2><div class="card"><div class="row">
+      <label>Topic<select id="tp"><option value="">All topics</option>${t.map((x) => `<option>${esc(x.title)}</option>`).join("")}</select></label>
+      <label>Questions<select id="nq"><option>10</option><option selected>20</option><option>40</option><option>60</option></select></label>
+      <label>Shuffle options<select id="so"><option value="1" selected>Yes</option><option value="0">No</option></select></label><label>Time<select id="tm"><option value="0.75">Quick (45s/question)</option><option value="1" selected>Normal (1 min/question)</option><option value="1.5">Relaxed (90s/question)</option></select></label></div>
+      <button class="b go" onclick="startQuiz()">Start test</button></div>`;
+        } catch (e) {
+          fail(e);
+        }
+      }
+      async function readTopic(id) {
+        load();
+        try {
+          const t = await get({ action: "topics", id });
+          const d = readSet();
+          d.add(id);
+          localStorage.setItem("cbt_read", JSON.stringify([...d]));
+          app.innerHTML =
+            crumb(
+              '<a onclick="home()">Classes</a>',
+              `<a onclick="pickSub('${esc(S.sub)}')">${esc(S.sub)}</a>`,
+              esc(t.title),
+            ) +
+            `<h1>${esc(t.title)}</h1><div class="read">${esc(t.content)}</div>
+    <div class="row" style="margin-top:24px"><button class="b go" onclick="startQuiz(this.dataset.t)" data-t="${esc(t.title)}">Test me on this topic</button><button class="b alt" onclick="pickSub('${esc(S.sub)}')">Back to topics</button></div>`;
+          window.scrollTo(0, 0);
+        } catch (e) {
+          fail(e);
+        }
+      }
+      async function startQuiz(topic) {
+        const tp = topic !== undefined ? topic : $("#tp").value,
+          n = $("#nq") ? $("#nq").value : 20,
+          per = $("#tm") ? +$("#tm").value : 1,
+          shuf = $("#so") ? $("#so").value === "1" : S.shuf !== false;
+        S.shuf = shuf;
+        load();
+        try {
+          const q = await get({
+            action: "quiz",
+            class: S.cls,
+            subject: S.sub,
+            topic: tp,
+            n,
+          });
+          if (!q.length) {
+            app.innerHTML = `<div class="card"><h3>No questions yet</h3><p class="mut">There are no questions for this selection. Try another topic.</p><button class="b" onclick="pickSub('${esc(S.sub)}')">Back</button></div>`;
+            return;
+          }
+          Object.assign(S, {
+            qs: q,
+            ord: Object.fromEntries(q.map((x) => [x.id, ordFor(x, shuf)])),
+            ans: {},
+            i: 0,
+            topic: tp,
+            left: Math.round(q.length * per * 60),
+          });
+          clearInterval(S.tick);
+          S.tick = setInterval(() => {
+            S.left--;
+            const t = $("#timer");
+            if (t) {
+              t.textContent = fmt(S.left);
+              t.classList.toggle("low", S.left < 60);
+            }
+            if (S.left <= 0) submit(true);
+          }, 1000);
+          show();
+        } catch (e) {
+          fail(e);
+        }
+      }
+      const fmt = (s) =>
+        Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      function show() {
+        const q = S.qs[S.i],
+          last = S.i === S.qs.length - 1;
+        app.innerHTML = `<div class="bar"><span class="mut">${esc(S.cls)} · ${esc(S.sub)}</span><span id="timer">${fmt(S.left)}</span></div>
+  <div class="card"><p class="mut" style="margin:0">Question ${S.i + 1} of ${S.qs.length}</p><h3>${esc(q.question)}</h3>${img(q.image)}
+  ${S.ord[q.id].map((k, p) => `<button class="opt ${S.ans[q.id] === k ? "sel" : ""}" onclick="pick('${k}')"><i>${"ABCD"[p]}</i><span>${esc(q.options[k])}</span></button>`).join("")}</div>
+  <div class="row"><button class="b alt" ${S.i ? "" : "disabled"} onclick="go(-1)">Previous</button>
+  ${last ? '<button class="b go" onclick="submit()">Submit test</button>' : '<button class="b" onclick="go(1)">Next</button>'}</div>
+  <div class="nav">${S.qs.map((x, i) => `<button class="${S.ans[x.id] ? "done" : ""} ${i === S.i ? "cur" : ""}" onclick="S.i=${i};show()">${i + 1}</button>`).join("")}</div>`;
+      }
+      const pick = (k) => {
+        S.ans[S.qs[S.i].id] = k;
+        show();
+      };
+      const go = (d) => {
+        S.i += d;
+        show();
+      };
+      async function submit(auto) {
+        const un = S.qs.length - Object.keys(S.ans).length;
+        if (
+          !auto &&
+          un &&
+          !confirm(`You have ${un} unanswered question(s). Submit anyway?`)
+        )
+          return;
+        clearInterval(S.tick);
+        load();
+        try {
+          const r = await post({
+            action: "grade",
+            name: S.name,
+            class: S.cls,
+            subject: S.sub,
+            topic: S.topic,
+            ids: S.qs.map((q) => q.id),
+            answers: S.ans,
+          });
+          if (r.error) throw r.error;
+          const p = Math.round((r.score / r.total) * 100);
+          app.innerHTML =
+            `<div class="card"><p class="mut" style="margin:0">${auto ? "Time's up! " : ""}${esc(S.name || "Your")} result · ${esc(S.sub)}</p><p class="score">${r.score}/${r.total} <small>(${p}%)</small></p>
+    <p>${p >= 70 ? "Excellent work! Keep it up." : p >= 50 ? "Good effort. Re-read the topics you missed and try again." : "Keep practising. Read the topics again, then retake the test."}</p>
+    <div class="row"><button class="b go" onclick="startQuiz(S.topic)">Retake</button><button class="b alt" onclick="pickSub('${esc(S.sub)}')">Back to topics</button></div></div><h2 style="margin-top:24px">Review</h2>` +
+            r.review
+              .map(
+                (
+                  x,
+                  i,
+                ) => `<div class="card" style="margin:10px 0"><b>${i + 1}. ${esc(x.question)}</b> <span class="tag ${x.correct ? "g" : ""}">${x.correct ? "Correct" : x.yours ? "Wrong" : "Skipped"}</span>${img(x.image)}
+      ${(S.ord[x.id] || Object.keys(x.options).filter((k) => x.options[k] !== "")).map((k, p) => `<div class="opt ${k === x.answer ? "ok" : k === x.yours ? "no" : ""}" style="cursor:default"><i>${"ABCD"[p]}</i><span>${esc(x.options[k])}</span></div>`).join("")}
+      ${x.explanation ? `<div class="exp">${esc(x.explanation)}</div>` : ""}</div>`,
+              )
+              .join("");
+          window.scrollTo(0, 0);
+        } catch (e) {
+          fail(e);
+        }
+      }
+
+      /* ---------- TOOLS: calculator + dictionary ---------- */
+      const TOOLS = {
+        calc: [
+          "Mathematics",
+          "Further Mathematics",
+          "Physics",
+          "Chemistry",
+          "Basic Science",
+          "Basic Technology",
+          "Financial Accounting",
+          "Economics",
+          "Commerce",
+          "Business Studies",
+          "Agricultural Science",
+          "Biology",
+          "Computer Studies",
+        ],
+        dict: ["English Language", "Literature in English"],
+      };
+      const img = (u) =>
+        u
+          ? `<img class="qimg" src="${esc(u)}" alt="Diagram for the question" onclick="window.open(this.src)">`
+          : "";
+      function updateFab() {
+        const b = [];
+        if (TOOLS.calc.includes(S.sub)) b.push(["calc", "🧮 Calculator"]);
+        if (TOOLS.dict.includes(S.sub)) b.push(["dict", "📖 Dictionary"]);
+        $("#fab").innerHTML = b
+          .map(
+            ([k, t]) =>
+              `<button class="b go" onclick="tool('${k}')">${t}</button>`,
+          )
+          .join("");
+        ["calc", "dict"].forEach((k) => {
+          if (!b.some((x) => x[0] === k)) $("#" + k).hidden = true;
+        });
+      }
+      function tool(k) {
+        const p = $("#" + k);
+        p.hidden = !p.hidden;
+        if (!p.hidden && k === "dict") $("#dq").focus();
+      }
+
+      // <calc>
+      function calcEval(e, ans) {
+        let j = e.replace(/Ans/g, "(" + ans + ")");
+        j = j.replace(
+          /([\d.π)])\s*(?=[(√π]|sin\(|cos\(|tan\(|log\(|ln\()/g,
+          "$1×",
+        );
+        j = j
+          .replace(/×/g, "*")
+          .replace(/÷/g, "/")
+          .replace(/−/g, "-")
+          .replace(/\^/g, "**")
+          .replace(/π/g, "(Math.PI)")
+          .replace(/√\(/g, "Math.sqrt(")
+          .replace(/sin\(/g, "sd(")
+          .replace(/cos\(/g, "cd(")
+          .replace(/tan\(/g, "td(")
+          .replace(/log\(/g, "Math.log10(")
+          .replace(/ln\(/g, "Math.log(");
+        if (
+          !/^[\d+\-*/().\s]*$/.test(
+            j.replace(/Math\.(sqrt|log10|log|PI)|sd|cd|td/g, ""),
+          )
+        )
+          throw 0;
+        const open =
+          (j.match(/\(/g) || []).length - (j.match(/\)/g) || []).length;
+        if (open > 0) j += ")".repeat(open);
+        const R = Math.PI / 180;
+        const r = Function(
+          "sd",
+          "cd",
+          "td",
+          '"use strict";return (' + j + ")",
+        )(
+          (x) => Math.sin(x * R),
+          (x) => Math.cos(x * R),
+          (x) => Math.tan(x * R),
+        );
+        if (typeof r !== "number" || !isFinite(r)) throw 0;
+        return Math.abs(r) < 1e-12 ? 0 : +r.toPrecision(12);
+      }
+      // </calc>
+      let cx = "",
+        cans = 0;
+      const KEYS = [
+        ["sin(", "cos(", "tan(", "log(", "ln("],
+        ["√(", "x²", "^", "(", ")"],
+        ["7", "8", "9", "÷", "DEL"],
+        ["4", "5", "6", "×", "C"],
+        ["1", "2", "3", "−", "π"],
+        ["0", ".", "Ans", "+", "="],
+      ];
+      $("#keys").innerHTML = KEYS.flat()
+        .map(
+          (k) =>
+            `<button class="${/[÷×−+^]|x²|\(|\)|\w\(|√/.test(k) && k !== "=" ? "op" : k === "=" ? "eq" : ""}" onclick="ck('${k}')">${k.replace("(", "")}</button>`,
+        )
+        .join("");
+      function ck(k) {
+        if (k === "C") cx = "";
+        else if (k === "DEL")
+          cx = cx.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|Ans|.)$/, "");
+        else if (k === "x²") cx += "^2";
+        else if (k === "=") {
+          if (!cx) return;
+          try {
+            const r = calcEval(cx, cans);
+            $("#cexp").textContent = cx + " =";
+            cans = r;
+            cx = String(r);
+            $("#cres").textContent = r;
+            return;
+          } catch (e) {
+            $("#cres").textContent = "Error";
+            cx = "";
+            return;
+          }
+        } else cx += k;
+        $("#cexp").textContent = "";
+        $("#cres").textContent = cx || "0";
+      }
+      async function lookup() {
+        const w = $("#dq").value.trim().toLowerCase(),
+          o = $("#dout");
+        if (!w) return;
+        o.textContent = "Looking up…";
+        try {
+          const r = await fetch(
+            "https://api.dictionaryapi.dev/v2/entries/en/" +
+              encodeURIComponent(w),
+          );
+          if (!r.ok) throw 0;
+          const e = (await r.json())[0],
+            ph =
+              e.phonetic || (e.phonetics.find((p) => p.text) || {}).text || "";
+          o.innerHTML =
+            `<b style="font-size:1.2rem">${esc(e.word)}</b> <span class="mut">${esc(ph)}</span>` +
+            e.meanings
+              .map((m) => {
+                const syn = (m.synonyms || []).slice(0, 5).join(", "),
+                  ant = (m.antonyms || []).slice(0, 5).join(", ");
+                return (
+                  `<p style="margin:10px 0 0"><i>${esc(m.partOfSpeech)}</i></p><ol class="def">${m.definitions
+                    .slice(0, 3)
+                    .map(
+                      (d) =>
+                        `<li>${esc(d.definition)}${d.example ? `<br><small class="mut">“${esc(d.example)}”</small>` : ""}</li>`,
+                    )
+                    .join("")}</ol>` +
+                  (syn
+                    ? `<small><b>Synonyms:</b> ${esc(syn)}</small><br>`
+                    : "") +
+                  (ant ? `<small><b>Antonyms:</b> ${esc(ant)}</small>` : "")
+                );
+              })
+              .join("");
+        } catch (e) {
+          o.textContent = `No result for "${w}". Check the spelling and your internet connection.`;
+        }
+      }
+
+      // <ord>
+      // Shuffle answer options, but keep the original order when an option refers to the others
+      // ("All of the above", "A and B only", "None of these") so the question still makes sense.
+      const REFS =
+        /\b(all|none|both|neither|any)\b[^.]{0,25}\b(above|these|them|of the)\b|\b[a-d]\s*(and|&|or)\s*[a-d]\b|\b[a-d]\s*only\b/i;
+      function ordFor(q, shuf) {
+        const ks = Object.keys(q.options).filter((k) => q.options[k] !== "");
+        if (!shuf || ks.some((k) => REFS.test(q.options[k]))) return ks;
+        for (let n = ks.length - 1; n > 0; n--) {
+          const j = Math.floor(Math.random() * (n + 1));
+          [ks[n], ks[j]] = [ks[j], ks[n]];
+        }
+        return ks;
+      }
+      // </ord>
+      home();
+    </script>
+  </body>
+</html>
