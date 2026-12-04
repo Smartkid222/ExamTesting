@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Read &amp; Test | CBT Practice JSS1 – SS3</title>
+    <title>Smart Learning | CBT Practice JSS1 – SS3</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap"
       rel="stylesheet"
@@ -11,124 +11,191 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
       :root {
-        --bg: #f3f6fb;
+        --bg: #f1ecfb;
         --card: #fff;
-        --ink: #12213f;
-        --mut: #5d6b86;
-        --line: #d9e0ee;
-        --pri: #1d3fa8;
-        --acc: #ffb703;
+        --ink: #14111f;
+        --mut: #6b6880;
+        --line: #e6e1f3;
+        --pri: #6d4fd8;
+        --lav: #cdbcff;
+        --pink: #f6b8ea;
+        --yel: #fde68a;
+        --mint: #bdeccb;
+        --blk: #14111f;
+        --acc: #fde68a;
         --ok: #127a43;
         --bad: #c62828;
-        color-scheme: light dark;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          --bg: #0d1426;
-          --card: #16203a;
-          --ink: #eef2fb;
-          --mut: #9aa8c7;
-          --line: #2a3860;
-          --pri: #7da0ff;
-          --acc: #ffb703;
-          --ok: #4cc38a;
-          --bad: #ff7b7b;
-        }
+        color-scheme: light;
       }
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        background: var(--bg);
         color: var(--ink);
         font-family: "Bricolage Grotesque", system-ui, sans-serif;
-        line-height: 1.55;
-        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-      }
-      header {
-        background: var(--pri);
-        color: #fff;
-        padding: 14px 18px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        position: sticky;
-        top: 0;
-        z-index: 5;
-      }
-      @media (prefers-color-scheme: dark) {
-        header {
-          background: #1b2a55;
-          color: #fff;
-        }
-      }
-      header b {
-        font-size: 1.25rem;
-        font-weight: 800;
-        cursor: pointer;
-      }
-      header span {
-        margin-left: auto;
-        font-size: 0.85rem;
-        opacity: 0.85;
+        line-height: 1.5;
+        background:
+          radial-gradient(circle at 12% 8%, #dccdff 0, transparent 40%),
+          radial-gradient(circle at 90% 90%, #fbd3ee 0, transparent 42%),
+          var(--bg);
+        background-attachment: fixed;
+        min-height: 100vh;
       }
       main {
-        max-width: 860px;
+        max-width: 1180px;
         margin: 0 auto;
-        padding: 20px 16px 60px;
+        padding: 22px 16px 120px;
       }
       h1,
       h2,
       h3 {
-        line-height: 1.2;
-        margin: 0.2em 0 0.5em;
+        line-height: 1.12;
+        margin: 0.2em 0 0.45em;
+        letter-spacing: -0.02em;
       }
       h1 {
-        font-size: 1.9rem;
+        font-size: clamp(2rem, 4.5vw, 3.2rem);
         font-weight: 800;
       }
       h2 {
-        font-size: 1.4rem;
+        font-size: 1.5rem;
+      }
+      h3 {
+        font-size: 1.15rem;
+      }
+      p.mut,
+      .mut {
+        color: var(--mut);
       }
       p.mut {
-        color: var(--mut);
         margin-top: 0;
+      }
+      .hl {
+        background: var(--yel);
+        border-radius: 14px;
+        padding: 0 0.22em;
+      }
+      .hl.p {
+        background: var(--lav);
+      }
+      #nav {
+        position: fixed;
+        z-index: 30;
+        background: var(--blk);
+        border-radius: 99px;
+        display: flex;
+        gap: 6px;
+        padding: 8px;
+        box-shadow: 0 10px 30px rgba(20, 17, 31, 0.3);
+      }
+      #nav.hide {
+        display: none;
+      }
+      #nav button {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 1.3rem;
+        cursor: pointer;
+      }
+      #nav button.on {
+        background: var(--lav);
+        color: #000;
+      }
+      @media (max-width: 899px) {
+        #nav {
+          left: 12px;
+          right: 12px;
+          bottom: calc(12px + env(safe-area-inset-bottom));
+          justify-content: space-around;
+        }
+      }
+      @media (min-width: 900px) {
+        #nav {
+          left: 26px;
+          top: 50%;
+          transform: translateY(-50%);
+          flex-direction: column;
+        }
+        body:not(.wel) main {
+          padding: 40px 40px 60px 130px;
+        }
       }
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 14px;
       }
-      .tile,
       .card {
         background: var(--card);
+        border-radius: 24px;
+        padding: 18px;
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 14px;
+        box-shadow: 0 6px 22px rgba(109, 79, 216, 0.07);
       }
       .tile {
-        cursor: pointer;
-        font: inherit;
-        color: inherit;
+        position: relative;
+        border: 0;
+        border-radius: 26px;
+        padding: 18px;
+        min-height: 112px;
         text-align: left;
-        font-weight: 600;
+        font: inherit;
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--ink);
+        cursor: pointer;
+        background: var(--lav);
+        transition: transform 0.15s;
       }
       .tile:hover,
       .tile:focus-visible {
-        border-color: var(--pri);
-        outline: 2px solid var(--pri);
+        transform: translateY(-3px);
+        outline: 2px solid var(--blk);
+      }
+      .tile::after {
+        content: "↗";
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--blk);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
       }
       .tile small {
         display: block;
-        font-weight: 400;
-        color: var(--mut);
+        font-weight: 500;
+        color: #3d3a50;
+        margin-top: 6px;
+        padding-right: 20px;
+      }
+      .c0 {
+        background: var(--lav);
+      }
+      .c1 {
+        background: var(--pink);
+      }
+      .c2 {
+        background: var(--yel);
+      }
+      .c3 {
+        background: var(--mint);
       }
       .big {
-        font-size: 1.5rem;
-        font-weight: 800;
-        text-align: center;
-        padding: 22px 8px;
+        font-size: 1.6rem;
+        min-height: 150px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
       }
       button.b,
       select,
@@ -138,42 +205,55 @@
         color: inherit;
       }
       button.b {
-        background: var(--pri);
+        background: var(--blk);
         color: #fff;
         border: 0;
-        border-radius: 10px;
-        padding: 10px 18px;
-        font-weight: 600;
+        border-radius: 99px;
+        padding: 12px 22px;
+        font-weight: 700;
         cursor: pointer;
       }
-      @media (prefers-color-scheme: dark) {
-        button.b {
-          color: #0d1426;
-        }
-      }
       button.b.alt {
-        background: transparent;
+        background: #fff;
         color: var(--ink);
-        border: 1px solid var(--line);
+        border: 1.5px solid var(--line);
       }
       button.b.go {
-        background: var(--acc);
-        color: #1a1200;
+        background: var(--lav);
+        color: var(--ink);
+      }
+      button.b.go:hover {
+        background: var(--pink);
+      }
+      button.b.wide {
+        width: 100%;
+        margin-top: 18px;
+        padding: 15px;
       }
       button.b:disabled {
         opacity: 0.4;
       }
       input,
       select {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 10px;
+        background: #fff;
+        border: 1.5px solid var(--line);
+        border-radius: 16px;
+        padding: 12px 14px;
         width: 100%;
+      }
+      label {
+        font-weight: 600;
+        font-size: 0.92rem;
+        display: block;
+      }
+      label input,
+      label select {
+        margin-top: 5px;
+        font-weight: 400;
       }
       .row {
         display: flex;
-        gap: 10px;
+        gap: 12px;
         flex-wrap: wrap;
         align-items: center;
         margin: 12px 0;
@@ -187,35 +267,35 @@
       .crumb {
         color: var(--mut);
         font-size: 0.9rem;
-        margin-bottom: 8px;
+        margin-bottom: 10px;
       }
       .crumb a {
         color: var(--pri);
         cursor: pointer;
-        text-decoration: underline;
+        font-weight: 600;
       }
       .topic {
         display: flex;
         justify-content: space-between;
         gap: 10px;
         align-items: center;
-        margin: 8px 0;
+        margin: 10px 0;
       }
       .read {
         white-space: pre-wrap;
         font-size: 1.08rem;
         max-width: 68ch;
-        line-height: 1.75;
+        line-height: 1.8;
       }
       .opt {
         display: flex;
         gap: 12px;
         width: 100%;
-        margin: 8px 0;
-        padding: 12px;
-        background: var(--card);
-        border: 1.5px solid var(--line);
-        border-radius: 10px;
+        margin: 9px 0;
+        padding: 13px 15px;
+        background: #fff;
+        border: 2px solid var(--line);
+        border-radius: 18px;
         cursor: pointer;
         font: inherit;
         color: inherit;
@@ -224,27 +304,29 @@
       .opt i {
         font-style: normal;
         font-weight: 800;
-        min-width: 26px;
-        height: 26px;
+        min-width: 28px;
+        height: 28px;
         border-radius: 50%;
-        background: var(--line);
+        background: var(--yel);
         display: grid;
         place-items: center;
         font-size: 0.85rem;
       }
       .opt.sel {
-        border-color: var(--pri);
-        background: color-mix(in srgb, var(--pri) 12%, var(--card));
+        border-color: var(--blk);
+        background: #f4efff;
       }
       .opt.sel i {
-        background: var(--pri);
+        background: var(--blk);
         color: #fff;
       }
       .opt.ok {
         border-color: var(--ok);
+        background: #eafaf1;
       }
       .opt.no {
         border-color: var(--bad);
+        background: #fdeeee;
       }
       .bar {
         display: flex;
@@ -255,10 +337,9 @@
       }
       #timer {
         font-weight: 800;
-        font-size: 1.3rem;
-        background: var(--acc);
-        color: #1a1200;
-        padding: 4px 14px;
+        font-size: 1.25rem;
+        background: var(--yel);
+        padding: 5px 16px;
         border-radius: 99px;
       }
       #timer.low {
@@ -272,22 +353,22 @@
         margin: 14px 0;
       }
       .nav button {
-        width: 38px;
-        height: 38px;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        background: var(--card);
-        color: var(--ink);
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: #fff;
         font: inherit;
         font-weight: 600;
         cursor: pointer;
       }
       .nav .done {
-        background: var(--pri);
+        background: var(--blk);
         color: #fff;
+        border-color: var(--blk);
       }
       .nav .cur {
-        outline: 2.5px solid var(--acc);
+        outline: 3px solid var(--lav);
       }
       .score {
         font-size: 3.4rem;
@@ -296,66 +377,314 @@
       }
       .tag {
         font-size: 0.78rem;
-        padding: 2px 9px;
+        padding: 2px 10px;
         border-radius: 99px;
-        background: var(--line);
+        background: var(--lav);
         margin-left: 6px;
+        font-weight: 600;
+        vertical-align: middle;
       }
       .tag.g {
         background: var(--ok);
         color: #fff;
       }
       .exp {
-        background: color-mix(in srgb, var(--acc) 22%, var(--card));
-        padding: 8px 12px;
-        border-radius: 8px;
-        margin-top: 6px;
+        background: #fff8d6;
+        padding: 10px 14px;
+        border-radius: 14px;
+        margin-top: 8px;
         font-size: 0.95rem;
       }
-      @media (prefers-reduced-motion: no-preference) {
-        main > * {
-          animation: in 0.25s ease-out;
-        }
-        @keyframes in {
-          from {
-            opacity: 0;
-            transform: translateY(6px);
-          }
-        }
-      }
-
       .qimg {
         display: block;
         max-width: 100%;
         max-height: 340px;
         margin: 10px 0;
-        border-radius: 8px;
+        border-radius: 14px;
         border: 1px solid var(--line);
         background: #fff;
         object-fit: contain;
         cursor: zoom-in;
       }
+      /* welcome */
+      .welcome {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-radius: 40px;
+        overflow: hidden;
+        background: #fff;
+        min-height: 82vh;
+        box-shadow: 0 20px 60px rgba(109, 79, 216, 0.18);
+      }
+      .wl {
+        background: linear-gradient(160deg, #cdbcff, #e7d9ff);
+        display: grid;
+        place-items: center;
+        position: relative;
+        padding: 30px;
+        min-height: 300px;
+      }
+      .pic {
+        width: min(300px, 70%);
+        aspect-ratio: 1;
+        background: linear-gradient(#fff, #f3ecff);
+        border-radius: 36px;
+        transform: rotate(-5deg);
+        display: grid;
+        place-items: center;
+        font-size: 7rem;
+        border: 4px solid #fff;
+        box-shadow: 0 14px 40px rgba(60, 30, 140, 0.25);
+      }
+      .chip {
+        position: absolute;
+        background: #fff;
+        border-radius: 99px;
+        padding: 8px 16px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+      }
+      .chip.c1 {
+        top: 14%;
+        right: 10%;
+      }
+      .chip.c2 {
+        bottom: 14%;
+        left: 10%;
+        background: var(--mint);
+      }
+      .wr {
+        padding: clamp(24px, 5vw, 64px);
+        align-self: center;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .chipb {
+        border: 2px solid var(--line);
+        background: #fff;
+        border-radius: 99px;
+        padding: 10px 20px;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .chipb.on {
+        background: var(--blk);
+        color: #fff;
+        border-color: var(--blk);
+      }
+      .err {
+        color: var(--bad);
+        font-weight: 600;
+        min-height: 1.4em;
+      }
+      @media (max-width: 760px) {
+        .welcome {
+          grid-template-columns: 1fr;
+          border-radius: 32px;
+        }
+      }
+      /* dashboard */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .who small {
+        display: block;
+      }
+      .av {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--pink);
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 1.2rem;
+      }
+      .chipf {
+        background: var(--yel);
+        border-radius: 99px;
+        padding: 6px 14px;
+        font-weight: 700;
+      }
+      .dash {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 899px) {
+        .dash {
+          grid-template-columns: 1fr;
+        }
+      }
+      .hero {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        background: linear-gradient(135deg, #f6b8ea, #d9bdf9);
+        border-radius: 32px;
+        padding: 26px;
+        margin: 16px 0 26px;
+      }
+      .hero h2 {
+        font-size: 1.9rem;
+      }
+      .hero p {
+        margin: 0.3em 0 1em;
+        max-width: 34ch;
+      }
+      .pill {
+        background: #fff;
+        border-radius: 99px;
+        padding: 4px 12px;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 0.05em;
+      }
+      .hero .row2 {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .art {
+        font-size: 6.5rem;
+        background: #fff;
+        border-radius: 30px;
+        padding: 12px 22px;
+        transform: rotate(5deg);
+      }
+      @media (max-width: 560px) {
+        .art {
+          display: none;
+        }
+      }
+      .g3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .g3 .tile {
+        min-height: 130px;
+        cursor: default;
+        font-size: 2.2rem;
+        font-weight: 800;
+      }
+      .g3 .tile:hover {
+        transform: none;
+        outline: 0;
+      }
+      .g3 .tile small {
+        font-size: 0.85rem;
+      }
+      .prog {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .prog .n {
+        font-size: 2rem;
+        font-weight: 800;
+      }
+      .meter {
+        height: 10px;
+        border-radius: 99px;
+        background: #ece7fb;
+        overflow: hidden;
+      }
+      .meter i {
+        display: block;
+        height: 100%;
+        background: var(--pri);
+        border-radius: 99px;
+      }
+      .bars {
+        display: flex;
+        gap: 8px;
+        height: 170px;
+        margin-top: 12px;
+      }
+      .bcol {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .bw {
+        flex: 1;
+        display: flex;
+        align-items: flex-end;
+        width: 100%;
+      }
+      .bar2 {
+        width: 100%;
+        background: #ece7fb;
+        border-radius: 14px;
+        position: relative;
+      }
+      .bar2.on {
+        background: var(--lav);
+        outline: 2px solid var(--blk);
+      }
+      .bar2 em {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--blk);
+        color: #fff;
+        border-radius: 8px;
+        padding: 1px 8px;
+        font-size: 0.78rem;
+        font-style: normal;
+      }
       #fab {
         position: fixed;
-        right: 12px;
-        bottom: calc(14px + env(safe-area-inset-bottom));
+        right: 14px;
+        bottom: calc(88px + env(safe-area-inset-bottom));
         display: flex;
         gap: 8px;
         z-index: 20;
       }
+      @media (min-width: 900px) {
+        #fab {
+          bottom: 22px;
+        }
+      }
       .tool {
         position: fixed;
         right: 12px;
-        bottom: calc(68px + env(safe-area-inset-bottom));
+        bottom: calc(150px + env(safe-area-inset-bottom));
         width: min(330px, calc(100vw - 24px));
-        max-height: 70vh;
+        max-height: 65vh;
         overflow: auto;
-        background: var(--card);
+        background: #fff;
         border: 1px solid var(--line);
-        border-radius: 14px;
-        padding: 12px;
-        z-index: 21;
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+        border-radius: 22px;
+        padding: 14px;
+        z-index: 31;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      }
+      @media (min-width: 900px) {
+        .tool {
+          bottom: 76px;
+        }
       }
       .tool[hidden] {
         display: none;
@@ -369,8 +698,7 @@
       .tool h4 button {
         background: none;
         border: 0;
-        color: var(--ink);
-        font-size: 1.2rem;
+        font-size: 1.3rem;
         cursor: pointer;
       }
       #cexp {
@@ -396,20 +724,19 @@
       }
       .keys button {
         padding: 10px 0;
-        border-radius: 8px;
+        border-radius: 12px;
         border: 1px solid var(--line);
-        background: var(--bg);
-        color: var(--ink);
+        background: #faf8ff;
         font: inherit;
         font-weight: 600;
         cursor: pointer;
       }
       .keys button.op {
-        background: color-mix(in srgb, var(--pri) 18%, var(--card));
+        background: var(--lav);
       }
       .keys button.eq {
-        background: var(--acc);
-        color: #1a1200;
+        background: var(--blk);
+        color: #fff;
       }
       .def {
         margin: 6px 0 0;
@@ -419,10 +746,10 @@
         margin: 4px 0;
       }
       .pdf-wrap {
-        background: var(--card);
+        background: #fff;
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 12px;
+        border-radius: 24px;
+        padding: 14px;
         margin-top: 10px;
       }
       .pdf-bar {
@@ -438,31 +765,72 @@
         max-width: 100%;
         margin: 0 auto;
         border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
+        border-radius: 12px;
       }
       .hl-item {
-        background: color-mix(in srgb, var(--acc) 22%, var(--card));
-        border-radius: 8px;
-        padding: 8px 10px;
+        background: #fff8d6;
+        border-radius: 14px;
+        padding: 8px 12px;
         margin: 6px 0;
         font-size: 0.92rem;
       }
       textarea.th-box {
         width: 100%;
         min-height: 120px;
-        background: var(--card);
+        background: #fff;
         border: 1.5px solid var(--line);
-        border-radius: 10px;
+        border-radius: 16px;
         padding: 12px;
         margin-top: 8px;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        main > * {
+          animation: in 0.25s ease-out;
+        }
+        @keyframes in {
+          from {
+            opacity: 0;
+            transform: translateY(8px);
+          }
+        }
       }
     </style>
   </head>
   <body>
-    <header>
-      <b onclick="home()">Read &amp; Test</b><span id="who"></span>
-    </header>
+    <nav id="nav" class="hide">
+      <button
+        data-k="home"
+        title="Home"
+        aria-label="Home"
+        onclick="nav('home')"
+      >
+        🏠
+      </button>
+      <button
+        data-k="exam"
+        title="School exams"
+        aria-label="School exams"
+        onclick="nav('exam')"
+      >
+        📘
+      </button>
+      <button
+        data-k="past"
+        title="Past questions"
+        aria-label="Past questions"
+        onclick="nav('past')"
+      >
+        🏆
+      </button>
+      <button
+        data-k="prof"
+        title="Profile"
+        aria-label="Profile"
+        onclick="nav('prof')"
+      >
+        👤
+      </button>
+    </nav>
     <main id="app"></main>
     <div id="fab"></div>
     <div id="calc" class="tool" hidden>
@@ -548,9 +916,13 @@
               "'": "&#39;",
             })[c],
         );
+      let P = JSON.parse(localStorage.getItem("cbt_profile") || "null");
       let S = {
-        name: localStorage.getItem("cbt_name") || "",
-        cls: "",
+        name: P ? P.name : "",
+        cls: P ? P.cls : "",
+        mode: "exam",
+        term: "",
+        year: "",
         sub: "",
         meta: {},
         qs: [],
@@ -563,51 +935,214 @@
         new Set(JSON.parse(localStorage.getItem("cbt_read") || "[]"));
 
       const get = (p) =>
-        fetch(API + "?" + new URLSearchParams(p)).then((r) => r.json());
+        fetch(API + "?" + new URLSearchParams({ ...X(), ...p })).then((r) =>
+          r.json(),
+        );
       const post = (b) =>
         fetch(API, { method: "POST", body: JSON.stringify(b) }).then((r) =>
           r.json(),
         );
       const load = () => (app.innerHTML = '<p class="mut">Loading…</p>');
       const fail = (e) =>
-        (app.innerHTML = `<div class="card"><h3>Something went wrong</h3><p>${esc(e.message || e)}</p><p class="mut">Check your internet connection and that the API link in index.html is correct.</p><button class="b" onclick="home()">Back to start</button></div>`);
+        (app.innerHTML = `<div class="card"><h3>Something went wrong</h3><p>${esc(e.message || e)}</p><p class="mut">Check your internet connection and try again.</p><button class="b" onclick="home()">Back to start</button></div>`);
       const crumb = (...a) => `<div class="crumb">${a.join(" › ")}</div>`;
 
-      async function home() {
+      const TERMS = [
+        ["1", "1st Term"],
+        ["2", "2nd Term"],
+        ["3", "3rd Term"],
+      ];
+      const X = () => ({
+        section: S.mode || "exam",
+        term: S.mode === "exam" ? S.term || "" : "",
+        year: S.mode === "past" ? S.year || "" : "",
+      });
+      const ctxLabel = () =>
+        S.mode === "past"
+          ? "Past Qs · " + (S.year || "All years")
+          : S.term
+            ? TERMS[S.term - 1][1]
+            : "All terms";
+      const hist = () => JSON.parse(localStorage.getItem("cbt_hist") || "[]");
+      function logTest(r, p) {
+        const h = hist();
+        h.push({ t: Date.now(), p, s: r.score, n: r.total, sub: S.sub });
+        localStorage.setItem("cbt_hist", JSON.stringify(h.slice(-200)));
+      }
+      const setNav = (k) => {
+        $("#nav").classList.toggle("hide", !P);
+        document
+          .querySelectorAll("#nav button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.k === k));
+      };
+      function nav(k) {
+        if (k === "home") return home();
+        if (k === "prof") return profilePage();
+        S.mode = k;
+        S.term = "";
+        S.year = "";
+        k === "exam" ? termPage() : subjectsPage();
+      }
+      let selCls = "";
+      function selC(c) {
+        selCls = c;
+        document
+          .querySelectorAll(".chipb")
+          .forEach((b) => b.classList.toggle("on", b.dataset.c === c));
+      }
+      const chipsHtml = () =>
+        CLASSES.map(
+          (c) =>
+            `<button class="chipb ${c === selCls ? "on" : ""}" data-c="${c}" onclick="selC('${c}')">${c}</button>`,
+        ).join("");
+      function welcome() {
+        clearInterval(S.tick);
+        updateFab();
+        setNav("");
+        document.body.classList.add("wel");
+        selCls = "";
+        app.innerHTML = `<div class="welcome"><div class="wl"><div class="pic">🎓</div><span class="chip c1">✨ Exam ready</span><span class="chip c2">📚 Past questions</span></div>
+        <div class="wr"><h1>Welcome to Smart <span class="hl">Learning</span></h1><p class="mut">Tell us who you are and we'll show only what belongs to your class.</p>
+        <label>Your name<input id="nm" placeholder="e.g. Ada Obi" autocomplete="name"></label>
+        <label style="margin-top:14px">Your class</label><div class="chips">${chipsHtml()}</div>
+        <p class="err" id="werr"></p><button class="b wide" onclick="begin()">Get Started →</button></div></div>`;
+      }
+      function begin() {
+        const n = $("#nm").value.trim();
+        if (!n || !selCls)
+          return ($("#werr").textContent =
+            "Please enter your name and pick your class.");
+        saveP(n, selCls);
+      }
+      function saveP(n, c) {
+        P = { name: n, cls: c };
+        localStorage.setItem("cbt_profile", JSON.stringify(P));
+        S.name = n;
+        S.cls = c;
+        home();
+      }
+      function profilePage() {
+        S.sub = "";
+        updateFab();
+        setNav("prof");
+        document.body.classList.remove("wel");
+        selCls = P.cls;
+        app.innerHTML = `<h1>Your <span class="hl p">profile</span></h1><div class="card" style="max-width:520px"><label>Name<input id="nm" value="${esc(P.name)}"></label>
+        <label style="margin-top:14px">Class</label><div class="chips">${chipsHtml()}</div><p class="err" id="werr"></p>
+        <div class="row"><button class="b" onclick="const n=$('#nm').value.trim();n?saveP(n,selCls):($('#werr').textContent='Enter your name')">Save changes</button>
+        <button class="b alt" onclick="if(confirm('Clear your name, class and progress on this device?')){localStorage.clear();P=null;S.name=S.cls='';welcome()}">Reset everything</button></div></div>`;
+      }
+      function home() {
         clearInterval(S.tick);
         S.sub = "";
         updateFab();
-        $("#who").textContent = S.name;
-        app.innerHTML = `<h1>Pick your class</h1><p class="mut">Read a topic, then test yourself on it.</p>
-  <label>Your name<input id="nm" value="${esc(S.name)}" placeholder="e.g. Ada Obi" autocomplete="name"></label>
-  <div class="grid" style="margin-top:14px">${CLASSES.map((c) => `<button class="tile big" onclick="pickClass('${c}')">${c}</button>`).join("")}</div>`;
-        try {
-          S.meta = await get({ action: "meta" });
-        } catch (e) {}
+        if (!P) return welcome();
+        document.body.classList.remove("wel");
+        setNav("home");
+        const h = hist(),
+          avg = h.length
+            ? Math.round(h.reduce((a, x) => a + x.p, 0) / h.length)
+            : 0,
+          today = (new Date().getDay() + 6) % 7,
+          wk = [...Array(7)].map((_, i) => {
+            const d = h.filter(
+              (x) =>
+                (new Date(x.t).getDay() + 6) % 7 === i &&
+                Date.now() - x.t < 6048e5,
+            );
+            return d.length
+              ? Math.round(d.reduce((a, x) => a + x.p, 0) / d.length)
+              : 0;
+          }),
+          days = new Set(h.map((x) => new Date(x.t).toDateString())).size;
+        app.innerHTML = `<div class="top"><div class="who"><span class="av">${esc(P.name[0].toUpperCase())}</span><div><b>Hey, ${esc(P.name.split(" ")[0])}</b><small class="mut">Student · ${P.cls}</small></div></div><span class="chipf">🔥 ${days}</span></div>
+        <div class="dash"><div><h1>Ready to <span class="hl p">learn</span> today?</h1>
+        <div class="hero"><div><span class="pill">${P.cls} · PREP HUB</span><h2>What are you preparing for?</h2><p>Practise your school exams by term, or work through real past questions year by year.</p>
+        <div class="row2"><button class="b" onclick="nav('exam')">School exams →</button><button class="b alt" onclick="nav('past')">Past questions</button></div></div><div class="art">🏆</div></div>
+        <h3>Your activity</h3><div class="g3"><div class="tile c2">${h.length}<small>Tests taken</small></div><div class="tile c0">${readSet().size}<small>Topics read</small></div><div class="tile c1">${avg}%<small>Average score</small></div></div></div>
+        <div><div class="card prog"><b>Average progress</b><span class="n">${avg}%</span><div class="meter"><i style="width:${avg}%"></i></div><small class="mut">${h.length ? "Across " + h.length + " test(s)" : "Take a test to start tracking"}</small></div>
+        <div class="card"><b>Progress this week</b><div class="bars">${wk.map((v, i) => `<div class="bcol"><div class="bw"><div class="bar2 ${i === today ? "on" : ""}" style="height:${Math.max(v, 8)}%">${i === today && v ? `<em>${v}%</em>` : ""}</div></div><small class="mut">${"MTWTFSS"[i]}</small></div>`).join("")}</div></div></div></div>`;
       }
-      function pickClass(c) {
-        S.name = ($("#nm").value || "").trim();
-        localStorage.setItem("cbt_name", S.name);
-        $("#who").textContent = S.name;
-        S.cls = c;
+      function termPage() {
         S.sub = "";
         updateFab();
-        const subs = [
-          ...new Set([
-            ...(c.startsWith("JSS") ? JSS : SSS),
-            ...Object.keys(S.meta[c] || {}),
-          ]),
-        ];
+        setNav("exam");
         app.innerHTML =
-          crumb('<a onclick="home()">Classes</a>', c) +
-          `<h1>${c} subjects</h1><div class="grid">` +
+          crumb('<a onclick="home()">Home</a>', "School exams") +
+          `<h1>Which <span class="hl">term</span> are you preparing for?</h1><p class="mut">Showing ${S.cls} material only.</p>
+        <div class="grid">${TERMS.map(([v, l], i) => `<button class="tile big c${i}" onclick="pickTerm('${v}')">${l}<small>${S.cls} exam practice</small></button>`).join("")}</div>`;
+      }
+      function pickTerm(v) {
+        S.term = v;
+        subjectsPage();
+      }
+      async function subjectsPage() {
+        S.sub = "";
+        S.year = "";
+        clearInterval(S.tick);
+        updateFab();
+        setNav(S.mode);
+        load();
+        let m = {};
+        try {
+          m = await get({ action: "meta", class: S.cls });
+        } catch (e) {}
+        const subs = [
+            ...new Set([
+              ...(S.cls.startsWith("JSS") ? JSS : SSS),
+              ...Object.keys(m),
+            ]),
+          ],
+          past = S.mode === "past";
+        app.innerHTML =
+          crumb(
+            '<a onclick="home()">Home</a>',
+            past
+              ? "Past questions"
+              : `<a onclick="termPage()">School exams</a>`,
+            past ? S.cls : TERMS[S.term - 1][1],
+          ) +
+          `<h1>${S.cls} <span class="hl p">subjects</span></h1><p class="mut">${past ? "Pick a subject to see the years available." : "Pick a subject for " + TERMS[S.term - 1][1] + "."}</p><div class="grid">` +
           subs
-            .map((s) => {
-              const m = (S.meta[c] || {})[s] || { q: 0, t: 0 };
-              return `<button class="tile" onclick="pickSub(this.dataset.s)" data-s="${esc(s)}">${esc(s)}<small>${m.t} topics · ${m.q} questions</small></button>`;
+            .map((s, i) => {
+              const o = m[s] || { q: 0, t: 0 };
+              return `<button class="tile c${i % 4}" onclick="chooseSub(this.dataset.s)" data-s="${esc(s)}">${esc(s)}<small>${past ? o.q + " questions" : o.t + " topics · " + o.q + " questions"}</small></button>`;
             })
             .join("") +
           "</div>";
+      }
+      function chooseSub(s) {
+        S.mode === "past" ? yearsPage(s) : pickSub(s);
+      }
+      async function yearsPage(s) {
+        S.sub = s;
+        S.year = "";
+        updateFab();
+        load();
+        try {
+          const y = await get({
+            action: "years",
+            class: S.cls,
+            subject: s,
+            section: "past",
+          });
+          app.innerHTML =
+            crumb(
+              '<a onclick="home()">Home</a>',
+              '<a onclick="subjectsPage()">Past questions</a>',
+              esc(s),
+            ) +
+            `<h1>${esc(s)} <span class="hl">years</span></h1>` +
+            (y.length
+              ? `<p class="mut">Choose a year.</p><div class="grid">${y.map((x, i) => `<button class="tile big c${i % 4}" onclick="pickYear('${esc(x.year)}')">${esc(x.year)}<small>${x.questions} questions</small></button>`).join("")}</div>`
+              : '<div class="card"><p class="mut" style="margin:0">No past questions uploaded for this subject yet.</p></div>');
+        } catch (e) {
+          fail(e);
+        }
+      }
+      function pickYear(y) {
+        S.year = y;
+        pickSub(S.sub);
       }
       async function pickSub(s) {
         S.sub = s;
@@ -618,11 +1153,11 @@
             done = readSet();
           app.innerHTML =
             crumb(
-              '<a onclick="home()">Classes</a>',
-              `<a onclick="pickClass('${S.cls}')">${S.cls}</a>`,
+              '<a onclick="home()">Home</a>',
+              `<a onclick="subjectsPage()">${S.cls}</a>`,
               esc(s),
             ) +
-            `<h1>${esc(s)}</h1>
+            `<h1>${esc(s)} <span class="tag">${esc(ctxLabel())}</span></h1>
     <h2>Read a topic</h2>` +
             (t.length
               ? t
@@ -656,7 +1191,7 @@
           localStorage.setItem("cbt_read", JSON.stringify([...d]));
           app.innerHTML =
             crumb(
-              '<a onclick="home()">Classes</a>',
+              '<a onclick="home()">Home</a>',
               `<a onclick="pickSub('${esc(S.sub)}')">${esc(S.sub)}</a>`,
               esc(t.title),
             ) +
@@ -744,13 +1279,14 @@
             action: "grade",
             name: S.name,
             class: S.cls,
-            subject: S.sub,
+            subject: S.sub + " (" + ctxLabel() + ")",
             topic: S.topic,
             ids: S.qs.map((q) => q.id),
             answers: S.ans,
           });
           if (r.error) throw r.error;
           const p = Math.round((r.score / r.total) * 100);
+          logTest(r, p);
           app.innerHTML =
             `<div class="card"><p class="mut" style="margin:0">${auto ? "Time's up! " : ""}${esc(S.name || "Your")} result · ${esc(S.sub)}</p><p class="score">${r.score}/${r.total} <small>(${p}%)</small></p>
     <p>${p >= 70 ? "Excellent work! Keep it up." : p >= 50 ? "Good effort. Re-read the topics you missed and try again." : "Keep practising. Read the topics again, then retake the test."}</p>
@@ -789,8 +1325,8 @@
           });
           app.innerHTML =
             crumb(
-              '<a onclick="home()">Classes</a>',
-              `<a onclick="pickClass('${S.cls}')">${S.cls}</a>`,
+              '<a onclick="home()">Home</a>',
+              `<a onclick="subjectsPage()">${S.cls}</a>`,
               `<a onclick="pickSub('${esc(S.sub)}')">${esc(S.sub)}</a>`,
               "PDFs",
             ) +
@@ -951,7 +1487,7 @@
           }
           app.innerHTML =
             crumb(
-              '<a onclick="home()">Classes</a>',
+              '<a onclick="home()">Home</a>',
               `<a onclick="pickSub('${esc(S.sub)}')">${esc(S.sub)}</a>`,
               "Theory",
             ) +
